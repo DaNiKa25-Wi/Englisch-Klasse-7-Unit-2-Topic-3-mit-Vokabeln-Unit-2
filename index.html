@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopping English – Klasse 6</title>
+<style>
+:root{--ink:#203047;--muted:#66778a;--blue:#176b91;--line:#dce7ee;--green:#e8f7ed;--red:#fff0f1;--gold:#fff5d9}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f1f8fc,#fff8f1);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh}
+header{background:#fff;border-bottom:1px solid var(--line);padding:15px max(18px,calc((100vw - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:1.12rem;font-weight:950;color:var(--blue)}.brand span{color:#e34c68}.tag{background:#e9f6fc;color:var(--blue);border-radius:99px;padding:8px 13px;font-size:.88rem;font-weight:800}
+main{max-width:1100px;margin:28px auto;padding:0 18px 50px}.hero{background:linear-gradient(120deg,#176b91,#258caf);color:white;padding:30px;border-radius:24px;box-shadow:0 12px 32px #24445a1c;position:relative;overflow:hidden}.hero:after{content:"🛍️";position:absolute;right:28px;bottom:-12px;font-size:7rem;opacity:.22}
+h1{font-size:clamp(2rem,5vw,3rem);margin:0 0 8px;line-height:1.08}.hero p{margin:0;max-width:690px;color:#e8f7ff;line-height:1.5}.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.stat{padding:9px 13px;border:1px solid #ffffff44;background:#ffffff20;border-radius:12px;font-weight:800}
+h2.section{font-size:1.4rem;margin:28px 0 14px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:0 10px 28px #24445a12}.card{display:flex;flex-direction:column;min-height:235px}.emoji{font-size:2rem}.card h3{margin:8px 0 6px}.card p{color:var(--muted);line-height:1.45;flex:1;margin:0 0 15px}
+button{border:0;border-radius:12px;padding:12px 17px;background:var(--blue);color:white;font:inherit;font-weight:850;cursor:pointer;transition:.15s}button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:disabled{background:#aab8c2;cursor:not-allowed;transform:none}.secondary{background:#edf4f8;color:var(--ink)}.small{padding:8px 12px;font-size:.9rem}.lock{font-size:.85rem;color:#a33c48;font-weight:800;margin-top:8px;min-height:20px}
+.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.progress{height:10px;background:#edf2f6;border-radius:99px;overflow:hidden;margin:13px 0 20px}.bar{height:100%;width:0;background:linear-gradient(90deg,#2c9bc0,#5dc99a);transition:width .25s}.kicker{color:var(--blue);font-size:.82rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.question{font-size:clamp(1.18rem,3vw,1.55rem);font-weight:850;line-height:1.4;margin:11px 0 18px}.sub{color:var(--muted);font-size:.95rem;margin-top:-8px;margin-bottom:16px}
+.options{display:grid;gap:10px}.option{background:#f5f9fb;color:var(--ink);border:2px solid #e4edf2;text-align:left;padding:13px 15px;border-radius:13px}.option.selected{border-color:var(--blue);background:#e9f6fc}.option.correct{border-color:#39a56d;background:var(--green)}.option.wrong{border-color:#d75b69;background:var(--red)}
+input.answer{width:100%;padding:14px 15px;border:2px solid #dce6ee;border-radius:13px;font:inherit;font-size:1.05rem;outline:none}input.answer:focus{border-color:var(--blue)}
+.feedback,.hint{padding:13px 15px;border-radius:13px;margin-top:14px;font-weight:750;line-height:1.45}.good{background:var(--green);color:#17643e}.bad{background:var(--red);color:#963545}.hint{background:var(--gold);color:#75551a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.summary{text-align:center}.big{font-size:3.1rem;font-weight:950;color:var(--blue);margin:6px}.message{font-size:1.1rem;line-height:1.5;max-width:680px;margin:12px auto 20px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:25px}
+@media(max-width:600px){main{margin-top:17px}.hero{padding:24px}.hero:after{font-size:4rem;right:10px}.card{min-height:210px}}
+</style></head>
+<body>
+<header><div class="brand">🧢 SHOPPING <span>ENGLISH</span></div><div class="tag">Class 6 · Red Line 3 Bayern · Unit 2</div></header>
+<main>
+<section class="hero"><h1>Ready to go shopping?</h1><p>Practise grammar and vocabulary from Unit 2 Topic 3. Choose a topic, answer 20 questions and collect points. Read the hints and learn from every answer!</p>
+<div class="stats"><div class="stat">⭐ Total points: <span id="totalScore">0</span></div><div class="stat">🏆 Topics on break: <span id="completedCount">0</span>/4</div><div class="stat">⏱️ 10-minute replay break</div></div></section>
+<section id="home"><h2 class="section">Choose your practice topic</h2><div class="cards" id="cards"></div><p style="color:var(--muted);line-height:1.5">Each topic contains 20 questions. After finishing a topic, it is locked for 10 minutes. The other topics remain available. Your score and countdowns are saved in this browser.</p></section>
+<section id="game" class="panel hidden"><div class="topline"><button class="secondary small" id="homeBtn">← Topics</button><span class="tag" id="scorePill">⭐ 0 points</span></div><div class="kicker" id="catName"></div><div class="progress"><div class="bar" id="bar"></div></div><div class="topline"><b id="qNo">Question 1 / 20</b><span id="roundScore" style="color:var(--muted)">0 points this round</span></div><div id="qArea"></div><div id="hintArea"></div><div id="feedback" aria-live="polite"></div><div class="actions"><button class="secondary" id="hintBtn">💡 Show hint</button><button id="checkBtn">Check answer</button><button id="nextBtn" class="hidden">Next question →</button></div></section>
+<section id="result" class="panel summary hidden"><div style="font-size:3rem">🎉</div><div class="kicker">Topic completed</div><h2 id="resultTitle">Well done!</h2><div class="big" id="resultScore">0 / 20</div><div class="message" id="resultMessage"></div><div class="tag" id="lockNotice"></div><div class="actions" style="justify-content:center"><button id="resultHome">Back to topics</button></div></section>
+<footer>Small steps make big progress. Keep practising! 🌟</footer></main>
+<script>
+const CATEGORIES = [
+{id:"some",name:"Some or any?",emoji:"🛍️",desc:"Use some, any, somebody, anybody, something and anything in shopping situations.",qs:[
+["choice","I have _____ new clothes for the party.",["some","any","anything"],"some","Positive statements usually take some."],
+["choice","Have you got _____ money with you?",["some","any","somebody"],"any","Use any in most questions."],
+["text","I can't find _____ comfortable shoes.", "any","Can't makes the sentence negative."],
+["choice","Would you like _____ help?",["some","any","anything"],"some","Some is common in offers and requests."],
+["choice","There isn't _____ interesting in this shop.",["something","anything","somebody"],"anything","Use anything after a negative."],
+["choice","_____ is waiting outside the shop. (a person)",["Something","Somebody","Anything"],"Somebody","Somebody means an unknown person."],
+["text","Are there _____ skirts in my size?","any","This is a question."],
+["choice","I bought _____ pretty yesterday.",["something","anything","somebody"],"something","Something means an unspecified thing; this is positive."],
+["choice","Did you see _____ you know?",["somebody","something","somewhere"],"anybody","In a question, use anybody for a person."],
+["text","There is _____ wrong with this shirt. (not anything)","nothing","Nothing means not anything."],
+["choice","We need _____ new trainers. Let's go shopping.",["some","any","anything"],"some","This is a positive statement."],
+["choice","I don't want _____ expensive.",["something","anything","somebody"],"anything","After don't, use anything."],
+["text","_____ told me this jacket looks good. (a person)","somebody","Somebody is used for an unknown person in a positive sentence."],
+["choice","Would you like _____ to drink?",["anything","something","anybody"],"something","Offers often use something."],
+["choice","There aren't _____ bargains today.",["some","any","somebody"],"any","Negative sentence: aren't."],
+["text","I didn't buy _____.","anything","After didn't, use anything."],
+["choice","Can _____ help me, please?",["somebody","something","anything"],"somebody","You need a person to help you."],
+["choice","Is there _____ in the changing room?",["anybody","anything","somebody"],"anybody","Ask whether a person is there."],
+["choice","Would you like _____ else? (an offer)",["something","anything","somebody"],"something","Use something in offers and friendly questions."],
+["choice","Choose the correct sentence.",["I haven't got some money.","I haven't got any money.","I haven't got somebody money."],"I haven't got any money.","Any is used in negative statements."]
+]},
+{id:"much",name:"Much, many or a lot of?",emoji:"🧮",desc:"Choose the right quantity word. Think about countable and uncountable nouns.",qs:[
+["choice","How _____ money have you got?",["many","much","a lot"],"much","Money is uncountable."],
+["choice","There are _____ tourists in London.",["much","many","a"],"many","Tourists are countable and plural."],
+["text","I have got _____ of clothes in my wardrobe.","a lot","The phrase is 'a lot of'."],
+["choice","We haven't got _____ time.",["many","much","a lot"],"much","Time is uncountable; negative sentence."],
+["choice","How _____ skirts are there?",["much","many","a lot"],"many","Skirts are countable and plural."],
+["text","There is _____ of sugar in the bowl.","a lot","Sugar is uncountable; use a lot of."],
+["choice","There isn't _____ milk left.",["many","much","a lot"],"much","Milk is uncountable."],
+["choice","How _____ homework have you got?",["many","much","a lot"],"much","Homework is uncountable."],
+["choice","She has _____ friends at school.",["much","many","a lot of"],"a lot of","A lot of works in positive sentences with plural countable nouns."],
+["text","There aren't _____ apples in the fridge.","many","Apples are countable and plural; negative sentence."],
+["choice","We don't need _____ flour.",["many","much","a lot"],"much","Flour is uncountable."],
+["choice","How _____ people are in your class?",["much","many","a lot"],"many","People is plural and countable."],
+["text","There are _____ of shops in the shopping centre.","a lot","The full phrase is 'a lot of shops'."],
+["choice","I haven't got _____ CDs.",["much","many","a lot"],"many","CDs are countable and plural."],
+["choice","How _____ cheese do you want?",["many","much","a lot"],"much","Cheese is uncountable here."],
+["text","There is _____ of traffic in the city.","a lot","Traffic is uncountable; a lot of is suitable in positive sentences."],
+["choice","Choose the correct sentence.",["There are much cars.","There is many cars.","There are many cars."],"There are many cars.","Cars are countable and plural."],
+["choice","Choose the correct sentence.",["How much oranges do you need?","How many oranges do you need?","How many orange do you need?"],"How many oranges do you need?","Oranges are countable; use many and plural -s."],
+["text","We haven't got _____ information.","much","Information is uncountable."],
+["choice","There are _____ of people at the market.",["a lot","much","many of"],"a lot","The complete phrase is 'a lot of people'."]
+]},
+{id:"vocab",name:"Unit 2 Topic 3 – Vocabulary",emoji:"👗",desc:"Vocabulary challenge: meanings, definitions, synonyms, opposites and example sentences from the supplied pages.",qs:[
+["choice","What does 'to look for' mean?",["suchen nach","verkaufen","warten auf"],"suchen nach","Example: Help me look for my phone."],
+["choice","Which word is closest in meaning to 'bargain'?",["a good buy","a high price","a problem"],"a good buy","A bargain is something good that costs little money."],
+["text","What is the opposite of 'expensive'?","cheap","Cheap means billig."],
+["choice","Which adjective means 'hübsch'?",["pretty","rude","loose"],"pretty","Example: I like my new dress. It's pretty."],
+["choice","What does 'size' mean?",["Größe","Preis","Blume"],"Größe","Example: What size are you?"],
+["text","What is the opposite of 'short'?","long","Short ↔ long."],
+["choice","A 'skirt' is …",["a piece of clothing","a kind of shoe","a shop assistant"],"a piece of clothing","A skirt is a piece of clothing."],
+["choice","What does 'fashionable' mean?",["modisch; elegant","unbequem","obdachlos"],"modisch; elegant","Fashionable clothes are in fashion."],
+["text","What is the opposite of 'fashionable'?","unfashionable","Fashionable ↔ unfashionable."],
+["choice","Which word means 'bequem; angenehm'?",["comfortable","uncomfortable","tight"],"comfortable","Example: These shoes are comfortable."],
+["text","What is the opposite of 'comfortable'?","uncomfortable","Comfortable ↔ uncomfortable."],
+["choice","If jeans are 'too tight', they are …",["too close to the body","too loose","very cheap"],"too close to the body","Tight is the opposite of loose."],
+["text","What is the opposite of 'loose'?","tight","Loose ↔ tight."],
+["choice","What does 'to try on' mean?",["anprobieren","bezahlen","klatschen"],"anprobieren","Example: Can I try on this jacket?"],
+["choice","Which phrase means 'jdm. gut stehen'?",["to look good on somebody","to look for somebody","to fall over"],"to look good on somebody","Example: That colour looks good on you."],
+["choice","What does 'to cost' mean?",["kosten","verkaufen","sich verirren"],"kosten","Example: How much does it cost?"],
+["text","What is the opposite of 'rich'?","poor","Rich ↔ poor."],
+["choice","A 'seller' is …",["a person who sells things","a person who buys things","a tourist"],"a person who sells things","Seller → to sell. Buyer → to buy."],
+["choice","What does 'to get lost' mean?",["sich verirren","sich Sorgen machen","bezahlen"],"sich verirren","Example: We got lost in London."],
+["choice","What does 'rude' mean?",["unhöflich; unverschämt","freundlich","bequem"],"unhöflich; unverschämt","Rude ↔ polite."]
+
+]}
+,{id:"shopping",name:"Red Line 3 – Topic 3: Shopping for clothes",emoji:"🛒",desc:"Practise the dialogue, shopping phrases, clothes opinions and the story about Holly and Olivia.",qs:[
+["choice","Where are Holly and Olivia shopping?",["In a charity shop","In a shoe shop","In a supermarket"],"In a charity shop","They decide to visit a charity shop because they haven't got much money."],
+["choice","Why do they choose a charity shop?",["The clothes are cheaper there.","It only sells new clothes.","It is the biggest shop in London."],"The clothes are cheaper there.","A charity shop sells second-hand things at low prices."],
+["choice","What does Holly want to buy?",["New shoes and a dress","A present for Olivia","A blue skirt and a scarf"],"New shoes and a dress","She wants an outfit for her mum's birthday party."],
+["choice","Why doesn't Holly buy the pink dress?",["It is too big for her.","It is too expensive.","It is too short."],"It is too big for her.","The dress is size XL, and Holly says it is too big."],
+["choice","What does Olivia think about the blue dress?",["It is too short.","It is too expensive.","It is perfect for Holly."],"It is too short.","Olivia likes the flowers but thinks the dress is too short."],
+["choice","Why doesn't Holly choose the black shoes?",["They are OK, but nothing special.","They are too small.","They cost £50."],"They are OK, but nothing special.","Olivia thinks they are boring and don't really look good on Holly."],
+["choice","Why are the pink shoes a bargain?",["They are Holly's size and cost only £5.","They are free.","They are the most fashionable shoes in the shop."],"They are Holly's size and cost only £5.","They fit Holly and are very cheap."],
+["choice","What does Holly say when she sees the pink shoes?",["What a bargain!","What a problem!","What a boring shop!"],"What a bargain!","A bargain is something good that costs very little."],
+["choice","Which phrase asks about the size of an item?",["What size do you need?","How much is your size?","Where size do you want?"],"What size do you need?","A shop assistant can ask this when helping a customer."],
+["text","Complete the question: How much does it _____?","cost","Use 'to cost' to ask about the price."],
+["choice","You want to see whether a jacket fits. What can you ask?",["Can I try it on?","Can I sell it?","Can I wait for it?"],"Can I try it on?","To try on means anprobieren."],
+["choice","Which sentence gives an opinion about clothes?",["I think these shoes are pretty.","The shop opens at nine.","I have got two sisters."],"I think these shoes are pretty.","Use 'I think …' to say what you think about something."],
+["choice","Which is a good way to say that clothes are not comfortable?",["They are uncomfortable.","They are unfashionablely.","They are homeless."],"They are uncomfortable.","Uncomfortable is the opposite of comfortable."],
+["text","Complete the phrase: These shoes look good _____ you.","on","The phrase is 'to look good on somebody'."],
+["choice","A tourist says: 'Ich brauche neue Schuhe.' What does he say?",["I need some new shoes.","I sell some new shoes.","I wait for new shoes."],"I need some new shoes.","'I need' means 'Ich brauche'."],
+["choice","The tourist needs size 44 or 45. Does the shop assistant say the English sizes are the same?",["No, they aren't.","Yes, they are.","There are no sizes in England."],"No, they aren't.","The dialogue explains that the sizes in England are different."],
+["choice","The tourist tries on the shoes. What is the problem?",["They are too small.","They are too expensive.","They are too loose."],"They are too small.","He asks whether there is a bigger size."],
+["choice","What does 'There isn't anything wrong with them' mean?",["They are not bad; there is no real problem.","They are broken.","They are much too expensive."],"They are not bad; there is no real problem.","Olivia says the black shoes are OK, but she doesn't think they look special."],
+["choice","Which dialogue is correct in a clothes shop?",["Customer: Have you got any red ones? – Assistant: Yes, there are some over here.","Customer: How many does it cost? – Assistant: It are £5.","Customer: I looking a dress. – Assistant: What size you?"],"Customer: Have you got any red ones? – Assistant: Yes, there are some over here.","This uses a correct question with 'Have you got …?' and a natural answer."],
+["choice","Choose the best response: 'I'm looking for something for a party.'",["What about this dress? It looks really nice.","I am size party.","It costs are five."],"What about this dress? It looks really nice.","Suggest an item of clothing and give an opinion about it."]
+]}
+];
+let cat=null,idx=0,points=0,answered=false,selected=null,total=Number(localStorage.getItem("shopEnglishPoints")||0);
+const $=id=>document.getElementById(id);
+function locks(){try{return JSON.parse(localStorage.getItem("shopEnglishLocks")||"{}")}catch(e){return {}}}
+function remaining(id){return Math.max(0,(locks()[id]||0)-Date.now())}
+function time(ms){let s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function stats(){$("totalScore").textContent=total;$("completedCount").textContent=Object.keys(locks()).filter(k=>locks()[k]>Date.now()).length}
+function renderCards(){$("cards").innerHTML="";CATEGORIES.forEach(c=>{let left=remaining(c.id),el=document.createElement("article");el.className="card";el.innerHTML=`<div class="emoji">${c.emoji}</div><h3>${c.name}</h3><p>${c.desc}</p><button ${left?"disabled":""}>${left?"Topic locked":"Start practice →"}</button><div class="lock">${left?"Available in "+time(left):"20 questions · 20 points possible"}</div>`;el.querySelector("button").onclick=()=>start(c.id);$("cards").appendChild(el)});stats()}
+function show(s){["home","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==s))}
+function start(id){if(remaining(id))return;cat=CATEGORIES.find(c=>c.id===id);idx=0;points=0;show("game");renderQ()}
+function renderQ(){answered=false;selected=null;let q=cat.qs[idx];$("catName").textContent=cat.name;$("qNo").textContent=`Question ${idx+1} / 20`;$("roundScore").textContent=points+" points this round";$("scorePill").textContent="⭐ "+total+" total points";$("bar").style.width=(idx/20*100)+"%";$("feedback").innerHTML="";$("hintArea").innerHTML="";$("hintBtn").disabled=false;$("checkBtn").classList.remove("hidden");$("nextBtn").classList.add("hidden");let area=$("qArea");area.innerHTML=`<div class="question">${q[1]}</div>`;if(q[0]==="choice"){let wrap=document.createElement("div");wrap.className="options";q[2].forEach(v=>{let b=document.createElement("button");b.className="option";b.textContent=v;b.onclick=()=>{if(answered)return;selected=v;wrap.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")};wrap.appendChild(b)});area.appendChild(wrap)}else{let inp=document.createElement("input");inp.className="answer";inp.id="answer";inp.placeholder="Type your answer in English …";inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!answered)check()});area.appendChild(inp)}}
+function norm(s){return String(s).trim().toLowerCase().replace(/[.!?]/g,"").replace(/\s+/g," ")}
+function check(){if(answered)return;let q=cat.qs[idx],val=q[0]==="choice"?selected:$("answer").value;if(!val){$("feedback").innerHTML='<div class="feedback bad">Please choose or type an answer first.</div>';return}answered=true;let ok=norm(val)===norm(q[3]);if(ok){points++;total++;localStorage.setItem("shopEnglishPoints",total);$("feedback").innerHTML='<div class="feedback good">✓ Correct! You earned 1 point. '+q[4]+'</div>'}else{$("feedback").innerHTML=`<div class="feedback bad">✗ Not quite. Correct answer: <strong>${q[3]}</strong>. ${q[4]}</div>`}if(q[0]==="choice")$("qArea").querySelectorAll(".option").forEach(b=>{if(norm(b.textContent)===norm(q[3]))b.classList.add("correct");else if(norm(b.textContent)===norm(val))b.classList.add("wrong")});$("scorePill").textContent="⭐ "+total+" total points";$("roundScore").textContent=points+" points this round";$("checkBtn").classList.add("hidden");$("nextBtn").classList.remove("hidden");$("hintBtn").disabled=true;stats()}
+function next(){idx++;if(idx===20){finish();return}renderQ()}
+function finish(){let l=locks();l[cat.id]=Date.now()+600000;localStorage.setItem("shopEnglishLocks",JSON.stringify(l));$("bar").style.width="100%";$("resultScore").textContent=points+" / 20";$("resultTitle").textContent=points>=18?"Fantastic – excellent work!":points>=14?"Great job – keep it up!":points>=10?"Well done – you're making progress!":"Good effort – practice makes progress!";$("resultMessage").textContent=points>=18?"Amazing! You know this topic really well. You are an English shopping star!":points>=14?"You did a good job. Review the questions you missed and come back for another round.":points>=10?"You are on the right track. Read the hints and practise the tricky words once more.":"Don't give up! Mistakes help you learn. Look over the vocabulary and try this topic again after the short break."; $("lockNotice").textContent="This topic is locked for 10 minutes. Other topics are still available.";show("result");stats()}
+$("checkBtn").onclick=check;$("nextBtn").onclick=next;$("homeBtn").onclick=()=>{show("home");renderCards()};$("resultHome").onclick=()=>{show("home");renderCards()};$("hintBtn").onclick=()=>{let h=cat.qs[idx][4];$("hintArea").innerHTML=`<div class="hint">💡 Hint: ${h}</div>`;$("hintBtn").disabled=true};renderCards();setInterval(()=>{if(!$("home").classList.contains("hidden"))renderCards()},1000);
+</script></body></html>
